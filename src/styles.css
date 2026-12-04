@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens.
+
+  Raw values live in two blocks below: light (the default, `:root`) and dark
+  (`[data-theme='dark']`). `@theme inline` maps them onto Tailwind utilities
+  (`bg-bg`, `text-ink`, `ring-line`...), so a utility always reads the token
+  of the nearest themed ancestor. That is what makes the dark-mode swap total
+  and lets the style guide render a dark preview inside a light page.
+
+  A white editorial canvas, near-black ink, one blue brand colour (the "Hub"
+  in the wordmark and the Subscribe button) and hairline rules.
+*/
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --elevated: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eef0f3;
+  --ink: #111111;
+  --ink-2: #222222;
+  --ink-3: #5f5f5f;
+  --prose: #2b2b2b;
+  --muted: #6b6b6b;
+  --faint: #737373;
+  --line: #e6e6e6;
+  --line-strong: #d4d4d4;
+  --brand: #0b6cf2;
+  --brand-hover: #0858cc;
+  --on-brand: #ffffff;
+  --accent: #0a5fd8;
+  --accent-hover: #084fb4;
+  --accent-soft: #eaf2ff;
+  --tip: #0d7a54;
+  --tip-soft: #e8f6ef;
+  --warn: #a14a05;
+  --warn-soft: #fdf3e3;
+  --danger: #c0362c;
+  --danger-soft: #fdecea;
+  --code: #0f1115;
+  --scrim: rgb(17 17 17 / 0.4);
+  --nav-bg: rgb(255 255 255 / 0.95);
+  --shadow-color: 17 17 17;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0f12;
+  --elevated: #17191e;
+  --surface: #15171b;
+  --surface-2: #1f2228;
+  --ink: #f2f3f5;
+  --ink-2: #dcdee3;
+  --ink-3: #a9adb6;
+  --prose: #cfd2d8;
+  --muted: #a3a7b0;
+  --faint: #8d929c;
+  --line: #262a31;
+  --line-strong: #363b44;
+  --brand: #0b6cf2;
+  --brand-hover: #0a5fd8;
+  --on-brand: #ffffff;
+  --accent: #6aa5ff;
+  --accent-hover: #93bdff;
+  --accent-soft: #14233d;
+  --tip: #45d39a;
+  --tip-soft: #0f2a20;
+  --warn: #f0a54a;
+  --warn-soft: #2d1f0c;
+  --danger: #ff7b70;
+  --danger-soft: #3a1513;
+  --code: #08090b;
+  --scrim: rgb(0 0 0 / 0.6);
+  --nav-bg: rgb(14 15 18 / 0.9);
+  --shadow-color: 0 0 0;
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-elevated: var(--elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-prose: var(--prose);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-tip: var(--tip);
+  --color-tip-soft: var(--tip-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-code: var(--code);
+  --color-scrim: var(--scrim);
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-media: 16px;
+  --radius-dialog: 20px;
+
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.04), 0 8px 24px -12px rgb(var(--shadow-color) / 0.14);
+  --shadow-pop: 0 24px 60px -16px rgb(var(--shadow-color) / 0.3), 0 2px 6px rgb(var(--shadow-color) / 0.08);
+  --shadow-nav: 0 6px 24px -18px rgb(var(--shadow-color) / 0.35);
+  --shadow-player: 0 -10px 40px -18px rgb(var(--shadow-color) / 0.35);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-eq: eq 0.9s ease-in-out infinite alternate;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes eq {
+    from { transform: scaleY(0.3); }
+    to { transform: scaleY(1); }
+  }
+}
+
+/* Motion durations (plain vars; Tailwind has no duration namespace). Mirrored in src/lib/motion.ts. */
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+  --dur-slower: 900ms;
+}
+
+/*
+  States the style guide can force with data-force="hover|active|focus", so
+  every state of a component is visible at once. Real pointer/keyboard
+  behaviour is unchanged.
+*/
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-force~='hover'] {
+    @slot;
+  }
+}
+@custom-variant active (&:active, &[data-force~='active']);
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 96px;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color var(--dur-base) ease;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  :focus-visible,
+  [data-force~='focus'] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* Room for the sticky podcast mini player. */
+  body[data-player='open'] {
+    padding-bottom: 84px;
+  }
+}
+
+/* Animated underline for titles: grows from the left on hover of the link or its .group. */
+@utility title-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% var(--ul, 1.5px);
+  transition: background-size 0.45s var(--ease-out-soft);
+  .group:hover &,
+  .group:focus-visible &,
+  .group[data-force~='hover'] &,
+  &:hover {
+    background-size: 100% var(--ul, 1.5px);
+  }
+}
+
+/* Image that zooms slowly when its .group is hovered. Parent must clip. */
+@utility zoom-media {
+  transition: transform 0.9s var(--ease-out-soft);
+  .group:hover &,
+  .group[data-force~='hover'] & {
+    transform: scale(1.045);
+  }
+}
+
+/* Grows an inline link's tap target to >= 40px tall without moving the layout. */
+@utility hit-y {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Long-form article text. */
+.prose-body p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--prose);
+}
+.prose-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.prose-body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.12em 0.4em;
+}
+.prose-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Range input used by the players: a thin track, the fill is a background gradient. */
+.range {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--elevated);
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

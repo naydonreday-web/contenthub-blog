@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>ContentHub</title>
+    <meta name="description" content="Ideas, playbooks and data for modern marketing, sales and design teams." />
+    <!-- Share-card tags. The Worker rewrites these per URL; src/lib/meta.ts keeps them current client-side. -->
+    <meta property="og:site_name" content="ContentHub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ContentHub" />
+    <meta property="og:description" content="Ideas, playbooks and data for modern marketing, sales and design teams." />
+    <meta property="og:image" content="/images/office.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="ContentHub" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme (or the OS preference) before first paint, so dark mode never flashes white.
+      try {
+        var t = JSON.parse(localStorage.getItem('contenthub:theme'))
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
